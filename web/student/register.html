@@ -6,11 +6,56 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Register Account</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+        <main>
+            <header>
+                <h1>ROOMIFY</h1>
+                <p>Library Discussion Room Booking System</p>
+            </header>
+
+            <!-- Register form -->
+            <section>
+                <h2>Register</h2>
+                <form action="student-login.html" method="post">
+
+                    <div>
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+
+                    <div>
+
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" name="studentId" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div>
+                        <label>Password </label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div>
+                        <label>Confirm Password </label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <p>Already a user? <a href="student-login.html">Login</a></p>
+
+            </section>
+
+        </main>
     </body>
 </html>

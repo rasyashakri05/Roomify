@@ -6,11 +6,41 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Login</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+        <main>
+            <header>
+                <h1>ROOMIFY</h1>
+                <p>Library Discussion Room Booking System</p>
+            </header>
+
+            <!-- Login form -->
+            <section>
+                <h2>Login</h2>
+                <form action="browse-room.html" method="post">
+                   <div>
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" name="studentId" required>
+                    </div>
+
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p>No account? <a href="register.html">Register</a></p>
+            </section>
+        </main>
+
+        <!-- Small hidden link for librarians -->
+        <a href="../librarian/librarian-login.html" title="Librarian login">&#9786; Admin</a>
+
     </body>
 </html>

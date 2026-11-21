@@ -6,11 +6,82 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Booking Summary</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+
+        <header class="topbar">
+            <div class="topbar-right">
+                <nav class="topbar-nav">
+                    <a href="browse-room.html">Browse Room</a>
+                    <a href="booking-summary.html" class="active">My Bookings</a>
+                    <a href="student-login.html" class="topbar-logout">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <h1>Booking Summary</h1>
+
+            <p>Hours used this week: 4 / 6</p>
+
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Duration (hours)</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>Room 01</td>
+                            <td>11/11/2026</td>
+                            <td>10:00</td>
+                            <td>2</td>
+                            <td>Confirmed</td>
+                            <td>
+                                <form action="booking-summary.html" method="post">
+                                    <input type="hidden" name="bookingId" value="1">
+                                    <button type="submit">Cancel</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 02</td>
+                            <td>13/11/2026</td>
+                            <td>14:00</td>
+                            <td>2</td>
+                            <td>Confirmed</td>
+                            <td>
+                                <form action="booking-summary.html" method="post">
+                                    <input type="hidden" name="bookingId" value="2">
+                                    <button type="submit">Cancel</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 03</td>
+                            <td>16/11/2026</td>
+                            <td>12:00</td>
+                            <td>1</td>
+                            <td>Cancelled</td>
+                            <td></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </section>
+        </main>
     </body>
 </html>

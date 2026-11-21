@@ -1,0 +1,669 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap");
+
+/* ==========================================================
+   Roomify - storyboard styles (v4: sandstone + charcoal)
+   Look: calm, architectural. Sandstone, charcoal, frosted grey.
+   (Variable names like --sage are old; only the colours changed.)
+   Change the colours in section 1 and the whole site updates.
+   ========================================================== */
+
+/* ---------- 1. Colours and basics ---------- */
+:root {
+    --sage: #b3a28a;           /* sandstone (bars) */
+    --sage-dark: #3a3733;      /* charcoal: buttons, headings, sidebar */
+    --sage-deep: #24221f;      /* hover for charcoal */
+    --sage-soft: #efeae2;      /* light sand (panels, hover) */
+    --blush: #e3d4c0;          /* sand (active tab, Update button) */
+    --blush-soft: #f3eee6;     /* lightest sand (panels, row hover) */
+    --rose: #7b402b;           /* rust brown: Remove / Cancel */
+    --bg: #f5f3ef;             /* page background */
+    --text: #2b2a28;
+    --muted: #7d7870;
+    --line: #e3dfd8;           /* thin divider lines */
+    --line-strong: #c4bdb1;    /* input borders */
+    --stripe: #f2efe9;         /* striped table rows */
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1, h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    color: var(--sage-dark);
+}
+h1 { margin: 0 0 24px; font-size: 2.1rem; letter-spacing: -0.01em; }
+h2 { margin: 0 0 12px; font-size: 1.3rem; }
+
+a { color: var(--sage-dark); }
+
+/* Main content area (student pages: centred, lots of white space) */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 48px 64px;
+}
+
+/* Small grey line under a page title */
+main > h1:has(+ p) { margin-bottom: 6px; }
+main > h1 + p { margin: 0 0 24px; color: var(--muted); }
+
+/* Sections are not boxes: just space, and a thin line above tables */
+main > section { margin-bottom: 40px; }
+
+main > section:has(> table:first-child) {
+    padding: 12px 20px 16px;          /* space around the table inside the white box */
+    background: #fff;                 /* white box behind the table */
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+/* stripes/hover a bit softer so they still show on white */
+main > section:has(> table:first-child) tbody tr:nth-child(odd) { background: #faf8f5; }
+
+
+/* ---------- 2. Forms ---------- */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select { height: 46px; }
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px rgba(58, 55, 51, 0.18);
+}
+
+textarea { resize: vertical; }
+
+/* space between form fields */
+form > div,
+form > section > div { margin-bottom: 18px; }
+
+
+/* ---------- 3. Buttons (flat, rounded) ---------- */
+button,
+td > a,
+summary {
+    display: inline-block;
+    padding: 11px 26px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--sage-dark);
+    border: 0;
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+button:hover,
+td > a:hover,
+summary:hover { background: var(--sage-deep); }
+
+button:disabled,
+button:disabled:hover {
+    color: #aaa49a;
+    background: #ebe7df;
+    cursor: not-allowed;
+}
+
+/* smaller buttons inside tables */
+td button,
+td > a {
+    padding: 7px 18px;
+    font-size: 0.9rem;
+}
+
+/* blush = Update */
+button[value="update"] {
+    color: var(--text);
+    background: var(--blush);
+}
+button[value="update"]:hover { background: #d9c8b0; }
+
+/* rose = Remove (manage room) and Cancel (booking summary) */
+button[value="remove"],
+form:has(input[name="bookingId"]) button { background: var(--rose); }
+button[value="remove"]:hover,
+form:has(input[name="bookingId"]) button:hover { background: #5f2f1f; }
+
+/* buttons that sit side by side inside a table cell */
+td form {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+
+
+/* ---------- 4. Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px 16px;
+    text-align: left;
+}
+
+/* small uppercase column titles */
+thead th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+}
+
+/* striped rows */
+tbody tr:nth-child(odd) { background: var(--stripe); }
+tbody tr:hover { background: var(--blush-soft); }
+
+/* inputs inside table cells (manage room) */
+td input[type="text"] { min-width: 180px; height: 40px; }
+td select { width: auto; min-width: 150px; height: 40px; }
+
+/* heatmap table: row labels on the left, centred numbers */
+tbody th {
+    font-weight: 600;
+    color: var(--text);
+}
+tbody th ~ td { text-align: center; }
+table:has(tbody th) thead th { text-align: center; }
+table:has(tbody th) thead th:first-child { text-align: left; }
+
+table + p {
+    margin: 14px 0 0;
+    color: var(--muted);
+}
+
+
+/* ---------- 5. Login / Register pages ---------- */
+/* Centre the form; soft blush + sage "mist" in the background */
+body.auth-page,
+body:has(> main > section > form) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 12%, #ebe9e4 0, transparent 42%),
+        radial-gradient(circle at 88% 88%, #dcdcd9 0, transparent 48%),
+        var(--bg);
+}
+
+.auth-container,
+main:has(> section > form) {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    padding: 32px 24px;
+}
+
+/* Logo / system name above the form */
+main > header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+main > header h1 {
+    margin-bottom: 4px;
+    font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+main > header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* frosted glass box */
+main:has(> section > form) > section {
+    margin: 0;
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    box-shadow: 0 10px 40px rgba(58, 55, 51, 0.12);
+}
+
+main:has(> section > form) > section > h2 {
+    margin-bottom: 20px;
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+main:has(> section > form) button { width: 100%; }
+
+/* "No account? Register" / "Back" line */
+main:has(> section > form) > section > p {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Small "Admin" pill in the bottom-left corner of the student login */
+body > a {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    padding: 7px 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+body > a:hover {
+    color: var(--sage-dark);
+    background: var(--blush-soft);
+}
+
+
+/* ---------- 6. Student top bar ---------- */
+/* logo on the left, links in the middle */
+.topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 14px 40px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+/* "ROOMIFY" name on the left (added with CSS, no HTML needed) */
+.topbar::before {
+    content: "ROOMIFY";
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--sage-dark);
+}
+
+.topbar-nav {
+    display: flex;
+    gap: 6px;
+}
+
+.topbar-nav a {
+    display: block;
+    padding: 9px 20px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 999px;
+}
+
+.topbar-nav a:hover { background: var(--sage-soft); }
+
+.topbar-nav a.active {
+    color: var(--sage-deep);
+    font-weight: 600;
+    background: var(--blush);
+}
+
+.topbar-logout:hover { color: var(--rose); }
+
+
+/* ---------- 7. Librarian sidebar ---------- */
+body > aside {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    color: #fff;
+    background: var(--sage-dark);
+}
+
+body > aside > div {
+    padding: 0 28px 24px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+body > aside b {
+    font-size: 1.05rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+body > aside p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+body > aside ul {
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > aside li a,
+body > aside > a {
+    display: block;
+    padding: 12px 28px 12px 24px;
+    color: #fff;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+
+body > aside li a:hover,
+body > aside > a:hover { background: rgba(255, 255, 255, 0.1); }
+
+body > aside li a.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-left-color: var(--blush);
+    font-weight: 600;
+}
+
+/* Logout sits at the bottom of the sidebar */
+body > aside > a { margin-top: auto; }
+
+/* push the content to the right of the sidebar */
+body > aside ~ main {
+    max-width: 1200px;
+    margin: 0 0 0 230px;
+}
+
+
+/* ---------- 8. Book a Room page ---------- */
+/* form on the left, room details + hours used on the right */
+main > form:has(> aside) {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 56px;
+    align-items: start;
+}
+
+/* Date / Start Time / Duration in one row */
+main > form > section > div:first-child {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+main > form > section > div:first-child > div {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* last row (buttons): no extra space, Cancel link next to Submit */
+main > form > section > div:last-child { margin-bottom: 0; }
+main > form > section > div:last-child a {
+    margin-left: 18px;
+    color: var(--muted);
+}
+
+/* the two panels on the right: sage and blush, no border */
+main aside > section {
+    margin-bottom: 18px;
+    padding: 24px;
+    background: var(--sage-soft);
+    border-radius: 18px;
+}
+main aside > section:last-child { background: var(--blush-soft); }
+
+main aside ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+main aside li { padding: 3px 0; }
+main aside p { margin: 0; color: var(--muted); }
+
+/* the big "4 / 6" number */
+main aside > section:last-child p:last-child {
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 500;
+    color: var(--sage-dark);
+}
+
+
+/* ---------- 9. Manage Room: "+ Add Room" ---------- */
+/* button on the right side */
+details {
+    margin-bottom: 24px;
+    text-align: right;
+}
+
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+details > form {
+    text-align: left;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 20px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+
+/* ---------- 10. Dashboard ---------- */
+/* three summary numbers in a row, separated by thin lines */
+main > section:has(> div > h2) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+main > section:has(> div > h2) > div {
+    padding: 12px 32px;
+    border-left: 1px solid var(--line);
+}
+main > section:has(> div > h2) > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+main > section:has(> div > h2) h2 {
+    margin-bottom: 4px;
+    font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main > section:has(> div > h2) p { margin: 0; }
+main > section:has(> div > h2) p:first-of-type {
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--sage-dark);
+}
+main > section:has(> div > h2) p:last-of-type {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* "Booked hours / open hours" line under a section title */
+main > section > h2 + p {
+    margin: -6px 0 18px;
+    color: var(--muted);
+}
+
+/* the other dashboard sections get a thin line on top */
+main > section:has(> h2) {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+/* bars: rounded, sage */
+progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #e8e4dc;
+    overflow: hidden;
+}
+progress::-webkit-progress-bar {
+    background: #e8e4dc;
+    border-radius: 999px;
+}
+progress::-webkit-progress-value {
+    background: var(--sage);
+    border-radius: 999px;
+}
+progress::-moz-progress-bar {
+    background: var(--sage);
+    border-radius: 999px;
+}
+td progress { min-width: 220px; }
+
+section > div:has(> progress) { margin-bottom: 18px; }
+section > div:has(> progress) label {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* heatmap colours: h1 = fewest bookings ... h6 = most */
+.heatmap td { border: 3px solid var(--bg); }
+.heatmap tbody tr:nth-child(odd),
+.heatmap tbody tr:hover { background: transparent; }
+.h1 { background: #fdf0dc; }
+.h2 { background: #fbdcab; }
+.h3 { background: #f2b35e; }
+.h4 { background: #e8892b; }
+.h5 { background: #cf6d12; color: #fff; }
+.h6 { background: #b25a0a; color: #fff; }
+.heatmap td.h5, .heatmap td.h6 { color: #fff; }
+
+/* peak visitation hours: vertical bar chart */
+.barchart {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.barchart li { flex: 1; text-align: center; }
+.barchart b { display: block; margin-bottom: 4px; font-size: 0.85rem; }
+.barchart li > div { display: flex; align-items: flex-end; height: 180px; }
+.barchart i {
+    display: block;
+    width: 100%;
+    background: var(--sage);
+    border-radius: 6px 6px 0 0;
+}
+.barchart li.top i { background: var(--sage-dark); }
+.barchart span { display: block; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+
+
+/* ---------- 11. Room photos ---------- */
+/* small photo in the Browse Room table */
+td img {
+    display: block;
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* bigger photo at the top of the Book a Room side panel */
+main aside img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+
+/* ---------- 12. Small screens ---------- */
+@media (max-width: 800px) {
+    main { padding: 32px 20px 48px; }
+
+    main > form:has(> aside),
+    main > section:has(> div > h2) { grid-template-columns: 1fr; }
+
+    main > section:has(> div > h2) > div {
+        padding: 12px 0;
+        border-left: 0;
+    }
+
+    main > form > section > div:first-child { flex-direction: column; }
+
+    .topbar {
+        grid-template-columns: 1fr;
+        padding: 12px 20px;
+    }
+    .topbar-nav { flex-wrap: wrap; }
+
+    body > aside {
+        position: static;
+        width: auto;
+    }
+    body > aside ~ main { margin-left: 0; }
+}
+
+
+/* ---------- 9. Time-conflict additions ---------- */
+/* Book a Room: rejection banners (room conflict, student conflict, quota) */
+.alert {
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--rose);
+    border-left-width: 5px;
+    border-radius: 6px;
+    background: var(--blush-soft);
+    color: var(--rose);
+}
+.alert b { margin-right: 4px; }

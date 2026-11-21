@@ -6,11 +6,38 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Admin Login</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+        <main>
+            <header>
+                <h1>ROOMIFY</h1>
+                <p>Library Discussion Room Booking System</p>
+            </header>
+            <section>
+                <h2>Admin Login</h2>
+
+                <form action="dashboard.html" method="post">
+
+                    <div>
+                        <label for="librarianID">Librarian ID</label>
+                        <input type="text" id="librarianId" name="librarianId" required>
+                    </div>
+
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p><a href="../student/student-login.html">Back</a></p>
+            </section>
+
+        </main> 
     </body>
 </html>

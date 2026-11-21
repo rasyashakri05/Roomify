@@ -6,11 +6,159 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Manage Room</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+
+        <aside>
+            <div>
+                <b>Roomify</b>
+                <p>Librarian</p>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="schedule.html">Schedule</a></li>
+                    <li><a href="manage-room.html">Manage Room</a></li>
+                </ul>
+            </nav>
+
+            <a href="librarian-login.html">Logout</a>
+        </aside>
+
+        <main>
+
+            <h1>Manage Room</h1>
+
+            <details>
+                <summary>+ Add Room</summary>
+
+                <form action="manage-room.html" method="post">
+                    <div>
+                        <label for="roomName">Room Name</label>
+                        <input type="text" id="roomName" name="roomName" required>
+                    </div>
+
+                    <div>
+                        <label for="roomType">Type</label>
+                        <select id="roomType" name="roomType" required>
+                            <option value="Study Room">Study Room</option>
+                            <option value="Presentation Lab">Presentation Lab</option>
+                            <option value="Computer Lab">Computer Lab</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="roomLocation">Location</label>
+                        <input type="text" id="roomLocation" name="roomLocation" required>
+                    </div>
+
+                    <div>
+                        <label for="roomCapacity">Capacity</label>
+                        <input type="number" id="roomCapacity" name="roomCapacity" min="1" required>
+                    </div>
+
+                    <button type="submit">Add Room</button>
+                </form>
+            </details>
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Status</th>
+                            <th>Change To</th>
+                            <th>Reason</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>Room 01</td>
+                            <td>Available</td>
+                            <td>
+                                <select name="newStatus" form="roomForm1">
+                                    <option value="Available" selected>Available</option>
+                                    <option value="Unavailable">Unavailable</option>
+                                </select>
+                            </td>
+                            <td><input type="text" name="reason" form="roomForm1" placeholder="Reason (e.g. maintenance, event)..."></td>
+                            <td>
+                                <form id="roomForm1" action="manage-room.html" method="post">
+                                    <input type="hidden" name="roomId" value="1">
+                                    <button type="submit" name="action" value="update">Update</button>
+                                    <button type="submit" name="action" value="remove">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 02</td>
+                            <td>Available</td>
+                            <td>
+                                <select name="newStatus" form="roomForm2">
+                                    <option value="Available" selected>Available</option>
+                                    <option value="Unavailable">Unavailable</option>
+                                </select>
+                            </td>
+                            <td><input type="text" name="reason" form="roomForm2" placeholder="Reason (e.g. maintenance, event)..."></td>
+                            <td>
+                                <form id="roomForm2" action="manage-room.html" method="post">
+                                    <input type="hidden" name="roomId" value="2">
+                                    <button type="submit" name="action" value="update">Update</button>
+                                    <button type="submit" name="action" value="remove">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 03</td>
+                            <td>Unavailable</td>
+                            <td>
+                                <select name="newStatus" form="roomForm3">
+                                    <option value="Available">Available</option>
+                                    <option value="Unavailable" selected>Unavailable</option>
+                                </select>
+                            </td>
+                            <td><input type="text" name="reason" form="roomForm3" placeholder="Reason (e.g. maintenance, event)..." value="Air conditioner repair"></td>
+                            <td>
+                                <form id="roomForm3" action="manage-room.html" method="post">
+                                    <input type="hidden" name="roomId" value="3">
+                                    <button type="submit" name="action" value="update">Update</button>
+                                    <button type="submit" name="action" value="remove">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 04</td>
+                            <td>Available</td>
+                            <td>
+                                <select name="newStatus" form="roomForm4">
+                                    <option value="Available" selected>Available</option>
+                                    <option value="Unavailable">Unavailable</option>
+                                </select>
+                            </td>
+                            <td><input type="text" name="reason" form="roomForm4" placeholder="Reason (e.g. maintenance, event)..."></td>
+                            <td>
+                                <form id="roomForm4" action="manage-room.html" method="post">
+                                    <input type="hidden" name="roomId" value="4">
+                                    <button type="submit" name="action" value="update">Update</button>
+                                    <button type="submit" name="action" value="remove">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+
     </body>
 </html>

@@ -6,11 +6,79 @@ and open the template in the editor.
 -->
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Browse Room</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div>TODO write content</div>
+
+        <header class="topbar">
+            <div class="topbar-right">
+                <nav class="topbar-nav">
+                    <a href="browse-room.html" class="active">Browse Room</a>
+                    <a href="booking-summary.html">My Bookings</a>
+                    <a href="student-login.html" class="topbar-logout">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+
+            <h1>Browse Room</h1>
+
+            <section>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>Room 01</td>
+                            <td>Study Room</td>
+                            <td>Ground Floor</td>
+                            <td>4</td>
+                            <td>Available</td>
+                            <td><a href="book-room.html">Book</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 02</td>
+                            <td>Study Room</td>
+                            <td>Level 1</td>
+                            <td>6</td>
+                            <td>Unavailable</td>
+                            <td><button type="button" disabled>Book</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 03</td>
+                            <td>Presentation Lab</td>
+                            <td>Level 1</td>
+                            <td>10</td>
+                            <td>Available</td>
+                            <td><a href="book-room.html">Book</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>Room 04</td>
+                            <td>Computer Lab</td>
+                            <td>Level 2</td>
+                            <td>20</td>
+                            <td>Unavailable</td>
+                            <td><button type="button" disabled>Book</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
     </body>
 </html>
