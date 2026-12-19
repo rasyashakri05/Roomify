@@ -14,14 +14,16 @@ import java.io.Serializable;
 public class RegisterBean implements java.io.Serializable {
 
     private String name;
+    private String email;
     private String username;
     private String password;
 
     public RegisterBean() {
     }
 
-    public RegisterBean(String name, String username, String password) {
+    public RegisterBean(String name, String email, String username, String password) {
         this.name = name;
+        this.email = email;
         this.username = username;
         this.password = password;
     }
@@ -50,4 +52,11 @@ public class RegisterBean implements java.io.Serializable {
         this.password = password;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
