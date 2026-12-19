@@ -16,7 +16,7 @@ import util.DBConnection;
  *
  * @author User
  */
-public class authenticateUser {
+public class LoginDao {
 
     public String authenticateUser(LoginBean loginBean) throws SQLException {
 
