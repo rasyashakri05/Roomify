@@ -4,10 +4,6 @@
  * and open the template in the editor.
  */
 package bean;
-
-import java.sql.Date;
-import java.sql.Time;
-
 /**
  *
  * @author User
@@ -18,9 +14,9 @@ public class BookingBean {
     private String studentId;
     private int roomId;
     private String roomName;
-    private Date date;
-    private Time startTime;
-    private Time endTime;
+    private String date;
+    private String startTime;
+    private String endTime;
     private int duration;
     private String purpose;
     private String status;
@@ -28,7 +24,7 @@ public class BookingBean {
     public BookingBean() {
     }
 
-    public BookingBean(int id, String studentId, int roomId, String roomName, Date date, Time startTime, Time endTime, int duration, String purpose, String status) {
+    public BookingBean(int id, String studentId, int roomId, String roomName, String date, String startTime, String endTime, int duration, String purpose, String status) {
         this.id = id;
         this.studentId = studentId;
         this.roomId = roomId;
@@ -73,27 +69,27 @@ public class BookingBean {
         this.roomName = roomName;
     }
 
-    public Date getDate() {
+    public String getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(String date) {
         this.date = date;
     }
 
-    public Time getStartTime() {
+    public String getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(Time startTime) {
+    public void setStartTime(String startTime) {
         this.startTime = startTime;
     }
 
-    public Time getEndTime() {
+    public String getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(Time endTime) {
+    public void setEndTime(String endTime) {
         this.endTime = endTime;
     }
 
