@@ -16,6 +16,10 @@
         <servlet-name>BrowseRoomServlet</servlet-name>
         <servlet-class>controller.BrowseRoomServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>BookRoomServlet</servlet-name>
+        <servlet-class>controller.BookRoomServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>RegisterServlet</servlet-name>
         <url-pattern>/RegisterServlet</url-pattern>
@@ -31,6 +35,10 @@
     <servlet-mapping>
         <servlet-name>BrowseRoomServlet</servlet-name>
         <url-pattern>/BrowseRoomServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>BookRoomServlet</servlet-name>
+        <url-pattern>/BookRoomServlet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
