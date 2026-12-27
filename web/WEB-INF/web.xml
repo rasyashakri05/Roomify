@@ -20,6 +20,10 @@
         <servlet-name>BookRoomServlet</servlet-name>
         <servlet-class>controller.BookRoomServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>MyBookingServlet</servlet-name>
+        <servlet-class>controller.MyBookingServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>RegisterServlet</servlet-name>
         <url-pattern>/RegisterServlet</url-pattern>
@@ -39,6 +43,10 @@
     <servlet-mapping>
         <servlet-name>BookRoomServlet</servlet-name>
         <url-pattern>/BookRoomServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MyBookingServlet</servlet-name>
+        <url-pattern>/MyBookingServlet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
